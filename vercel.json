@@ -1,0 +1,28 @@
+{
+  "version": 2,
+  "framework": null,
+  "builds": [
+    { "src": "api/index.php", "use": "@vercel/php" },
+    { "src": "index.php", "use": "@vercel/php" },
+    { "src": "admin/**/*.php", "use": "@vercel/php" },
+    { "src": "*.html", "use": "@vercel/static" },
+    { "src": "css/**", "use": "@vercel/static" },
+    { "src": "js/**", "use": "@vercel/static" },
+    { "src": "images/**", "use": "@vercel/static" }
+  ],
+  "routes": [
+    { "src": "^/css/(.*)$", "dest": "/css/$1" },
+    { "src": "^/js/(.*)$", "dest": "/js/$1" },
+    { "src": "^/images/(.*)$", "dest": "/images/$1" },
+    { "src": "^/uploads/(.*)$", "status": 403, "headers": { "Cache-Control": "no-store" } },
+    { "src": "^/admin/uploads/(.*)$", "status": 403, "headers": { "Cache-Control": "no-store" } },
+    { "src": "^/admin/(.*\\.php)$", "dest": "/admin/$1" },
+    { "src": "^/admin/?$", "dest": "/admin/login.php" },
+    { "src": "^(.*\\.php)$", "dest": "/$1" },
+    { "src": "^/$", "dest": "/index.php" },
+    { "src": "^(?!/(css|js|images|admin|api|uploads)/).*", "dest": "/api/index.php" }
+  ],
+  "env": {
+    "APP_ENV": "production"
+  }
+}
